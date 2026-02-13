@@ -15,10 +15,12 @@ class SpJm(ShowBase):
 
         self.planets = []
 
-        #[150, 5000, 77]
-
-        self.createPlanet([0, 0, 0], 350, "Planet1.png")
-
+        self.createPlanet([5000, 0, 0], 350, "Planet1.png")
+        self.createPlanet([0, 5000, 0], 450, "Planet2.png")
+        self.createPlanet([0, 0, 5000], 250, "Planet3.png")
+        self.createPlanet([-5000, 0, 0], 550, "Planet4.png")
+        self.createPlanet([0, -5000, 0], 150, "Planet5.png")
+        self.createPlanet([0, 0, -5000], 150, "Planet6.png")
 
     def createPlanet(self, pos: list, scale: int, texture: str):
 
