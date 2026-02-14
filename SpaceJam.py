@@ -7,14 +7,9 @@ class SpJm(ShowBase):
 
         ShowBase.__init__(self)
 
-        self.Universe = self.loader.loadModel("./Assets/Universe/Universe.x")
-        self.Universe.reparentTo(self.render)
-        uniTex = self.loader.loadTexture("./Assets/Universe/Universe.png")
-        uniTex.setMagfilter(SamplerState.FT_nearest)
-        self.Universe.setTexture(uniTex, 1)
-        self.Universe.setScale(15000)
-
         self.objects = {"planets": [], "other": []}
+
+        self.createObject("other", [0, 0, 0], 15000, "Universe/Universe.png", "Universe/Universe.x")
 
         self.createPlanet([5000, 0, 0], 350, "Planet1.png")
         self.createPlanet([0, 5000, 0], 450, "Planet2.png")
@@ -23,12 +18,10 @@ class SpJm(ShowBase):
         self.createPlanet([0, -5000, 0], 150, "Planet5.png")
         self.createPlanet([0, 0, -5000], 150, "Planet6.png")
 
-        self.SpaceStation = self.loader.loadModel("./Assets/Space Station/spaceStation.x")
-        self.SpaceStation.reparentTo(self.render)
-        spaceSatTex = self.loader.loadTexture("./Assets/Space Station/SpaceStation1_Dif2.png")
-        spaceSatTex.setMagfilter(SamplerState.FT_nearest)
-        self.SpaceStation.setTexture(spaceSatTex, 1)
-        self.SpaceStation.setScale(75)
+        self.createObject("other", [0, 0, 0], 75, "Space Station/SpaceStation1_Dif2.png", "Space Station/spaceStation.x")
+
+        self.createObject("other", [-1050, -212, -700], 75, "Spaceships/spacejet_c.png", "Spaceships/Dumbledore.x")
+
 
     def createPlanet(self, pos: list, scale: int, texture: str):
         self.createObject("planets", pos, scale, f"Planets/{texture}", "Planets/protoPlanet.x")
