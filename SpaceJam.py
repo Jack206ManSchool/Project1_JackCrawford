@@ -23,7 +23,7 @@ class SpJm(ShowBase):
         # Creates Space Station
         self.createObject("other", [0, 0, 0], 75, "Space Station/SpaceStation1_Dif2.png", "Space Station/spaceStation.x")
 
-        # Creates Spaceship
+        # Creates Spaceship/Player
         self.createObject("other", [-1050, -212, -700], 75, "Spaceships/spacejet_c.png", "Spaceships/Dumbledore.x")
 
 
